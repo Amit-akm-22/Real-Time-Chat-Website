@@ -230,7 +230,11 @@ export const getRoomMembers = asyncHandler(async (req, res) => {
     isAdmin: adminIds.has(String(m._id)),
   }));
 
-  members.sort((a, b) => Number(b.isOnline) - Number(a.isOnline) || a.name.localeCompare(b.name));
+  members.sort(
+    (a, b) =>
+      Number(b.isOnline) - Number(a.isOnline) ||
+      (a.name || a.username || '').localeCompare(b.name || b.username || '')
+  );
 
   res.status(200).json({
     success: true,

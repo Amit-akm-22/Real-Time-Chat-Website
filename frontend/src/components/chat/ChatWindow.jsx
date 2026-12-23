@@ -683,7 +683,7 @@ export const ChatWindow = ({
                 return (
                   <div key={member._id} className="room-member-row">
                     <Avatar
-                      name={member.name}
+                      name={member.name || member.username || 'User'}
                       src={member.avatar}
                       size={32}
                       showStatus
@@ -699,10 +699,10 @@ export const ChatWindow = ({
                           whiteSpace: 'nowrap',
                         }}
                       >
-                        {member.name}
+                        {member.name || member.username || 'Member'}
                       </div>
                       <div style={{ fontSize: '0.73rem', color: 'var(--text-muted)' }}>
-                        @{member.username}
+                        @{member.username || 'user'}
                         {member.isAdmin ? ' · Admin' : ''}
                       </div>
                     </div>

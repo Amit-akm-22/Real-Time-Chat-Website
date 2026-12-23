@@ -10,9 +10,10 @@ const AVATAR_TONES = [
 ];
 
 const pickTone = (name = '') => {
+  const safeName = String(name || '');
   let hash = 0;
-  for (let i = 0; i < name.length; i += 1) {
-    hash = (hash * 31 + name.charCodeAt(i)) % AVATAR_TONES.length;
+  for (let i = 0; i < safeName.length; i += 1) {
+    hash = (hash * 31 + safeName.charCodeAt(i)) % AVATAR_TONES.length;
   }
   return AVATAR_TONES[Math.abs(hash) % AVATAR_TONES.length];
 };

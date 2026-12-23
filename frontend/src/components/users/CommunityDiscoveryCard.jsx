@@ -141,15 +141,17 @@ export const CommunityDiscoveryCard = () => {
                   <div key={person._id} className="discovery-user-row">
                     <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
                       <Avatar
-                        name={person.name}
+                        name={person.name || person.username || 'User'}
                         src={person.avatar}
                         size={38}
                         showStatus
                         isOnline={online}
                       />
                       <div style={{ minWidth: 0 }}>
-                        <div className="discovery-user-name">{person.name}</div>
-                        <div className="discovery-user-handle">@{person.username}</div>
+                        <div className="discovery-user-name">
+                          {person.name || person.username || 'Unknown User'}
+                        </div>
+                        <div className="discovery-user-handle">@{person.username || 'user'}</div>
                       </div>
                     </div>
 
