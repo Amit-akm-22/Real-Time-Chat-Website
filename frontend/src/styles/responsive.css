@@ -1,0 +1,29 @@
+/* Tablet breakpoint */
+@media (max-width: 1024px) {
+  .app-content {
+    padding: 18px;
+  }
+}
+
+/* Mobile breakpoint */
+@media (max-width: 768px) {
+  .app-main-wrapper {
+    padding-bottom: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom, 0px));
+  }
+
+  .app-content {
+    padding: 14px;
+  }
+
+  .mobile-bottom-nav {
+    display: flex !important;
+  }
+
+  .toast-container {
+    top: 12px;
+    right: 12px;
+    left: 12px;
+    width: auto;
+    max-width: none;
+  }
+}
