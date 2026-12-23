@@ -13,6 +13,7 @@ const DEMO_USERS = [
     email: 'alex.demo@pulsechat.dev',
     password: 'DemoUser@123',
     bio: 'Product Engineer & Real-time Systems Architect',
+    lastSeenMinutesAgo: 6,
   },
   {
     name: 'Maya Lin',
@@ -20,6 +21,7 @@ const DEMO_USERS = [
     email: 'maya.demo@pulsechat.dev',
     password: 'DemoUser@123',
     bio: 'UI/UX Designer focused on clean messaging workflows',
+    lastSeenMinutesAgo: 14,
   },
   {
     name: 'Daniel Carter',
@@ -27,6 +29,7 @@ const DEMO_USERS = [
     email: 'daniel.demo@pulsechat.dev',
     password: 'DemoUser@123',
     bio: 'Backend & Distributed WebSockets Developer',
+    lastSeenMinutesAgo: 35,
   },
   {
     name: 'Sofia Patel',
@@ -34,6 +37,55 @@ const DEMO_USERS = [
     email: 'sofia.demo@pulsechat.dev',
     password: 'DemoUser@123',
     bio: 'Frontend Engineer building accessible web apps',
+    lastSeenMinutesAgo: 52,
+  },
+  {
+    name: 'Rohan Verma',
+    username: 'rohanverma',
+    email: 'rohan.demo@pulsechat.dev',
+    password: 'DemoUser@123',
+    bio: 'Full-Stack Developer & Cloud Infrastructure Enthusiast',
+    lastSeenMinutesAgo: 95,
+  },
+  {
+    name: 'Elena Rostova',
+    username: 'elenarostova',
+    email: 'elena.demo@pulsechat.dev',
+    password: 'DemoUser@123',
+    bio: 'QA Automation Lead & Performance Testing Specialist',
+    lastSeenMinutesAgo: 140,
+  },
+  {
+    name: "Liam O'Connor",
+    username: 'liamoconnor',
+    email: 'liam.demo@pulsechat.dev',
+    password: 'DemoUser@123',
+    bio: 'Product Designer crafting crisp micro-interactions',
+    lastSeenMinutesAgo: 210,
+  },
+  {
+    name: 'Priya Nair',
+    username: 'priyanair',
+    email: 'priya.demo@pulsechat.dev',
+    password: 'DemoUser@123',
+    bio: 'DevOps Engineer automating CI/CD & container deployments',
+    lastSeenMinutesAgo: 360,
+  },
+  {
+    name: 'Marcus Brooks',
+    username: 'marcusbrooks',
+    email: 'marcus.demo@pulsechat.dev',
+    password: 'DemoUser@123',
+    bio: 'Security Engineer focused on auth flows & API hardening',
+    lastSeenMinutesAgo: 720,
+  },
+  {
+    name: 'Chloe Kim',
+    username: 'chloekim',
+    email: 'chloe.demo@pulsechat.dev',
+    password: 'DemoUser@123',
+    bio: 'Community Manager & Technical Writer',
+    lastSeenMinutesAgo: 1440,
   },
 ];
 
@@ -43,17 +95,23 @@ const runSeed = async () => {
 
   const users = [];
   for (const demo of DEMO_USERS) {
-    let user = await User.findOne({ email: demo.email });
+    const { lastSeenMinutesAgo, ...userFields } = demo;
+    let user = await User.findOne({
+      $or: [{ email: userFields.email }, { username: userFields.username }],
+    });
     if (!user) {
-      user = await User.create(demo);
-      console.log(`Created demo user: ${demo.email} (${demo.username})`);
+      user = await User.create({
+        ...userFields,
+        lastSeen: new Date(Date.now() - lastSeenMinutesAgo * 60 * 1000),
+      });
+      console.log(`Created demo user: ${userFields.email} (${userFields.username})`);
     } else {
-      console.log(`Demo user already exists: ${demo.email}`);
+      console.log(`Demo user already exists: ${userFields.email}`);
     }
     users.push(user);
   }
 
-  const [alex, maya, daniel, sofia] = users;
+  const [alex, maya, daniel, sofia, rohan, elena, liam, priya, marcus, chloe] = users;
 
   // Create sample public rooms if missing
   const roomSpecs = [
@@ -61,22 +119,29 @@ const runSeed = async () => {
       name: 'General Lounge',
       description: 'Open workspace for community introductions, updates, and discussions.',
       isPrivate: false,
-      members: [alex._id, maya._id, daniel._id, sofia._id],
+      members: [alex._id, maya._id, daniel._id, sofia._id, rohan._id, elena._id, liam._id, priya._id, marcus._id, chloe._id],
       createdBy: alex._id,
     },
     {
       name: 'Frontend Architecture',
       description: 'React, state management, responsive CSS, and UI craft.',
       isPrivate: false,
-      members: [alex._id, maya._id, sofia._id],
+      members: [alex._id, maya._id, sofia._id, liam._id, chloe._id],
       createdBy: maya._id,
     },
     {
       name: 'Backend & Security',
       description: 'Express APIs, JWT refresh rotation, and Socket.IO scaling.',
       isPrivate: false,
-      members: [alex._id, daniel._id],
+      members: [alex._id, daniel._id, rohan._id, priya._id, marcus._id],
       createdBy: daniel._id,
+    },
+    {
+      name: 'Design & Product',
+      description: 'UX feedback, wireframes, accessibility reviews, and feature ideas.',
+      isPrivate: false,
+      members: [maya._id, liam._id, sofia._id, elena._id, chloe._id],
+      createdBy: liam._id,
     },
   ];
 

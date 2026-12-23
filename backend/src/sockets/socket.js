@@ -1,5 +1,5 @@
 import { Server } from 'socket.io';
-import { getAllowedOrigins } from '../config/cors.js';
+import { createCorsOriginValidator } from '../config/cors.js';
 import User from '../models/User.js';
 import socketAuthMiddleware from './socketAuth.js';
 import { registerSocketHandlers } from './socketHandlers.js';
@@ -52,13 +52,9 @@ export const clearPresenceRegistry = () => {
 export const initSocketServer = (httpServer) => {
   const io = new Server(httpServer, {
     cors: {
-      origin(origin, callback) {
-        if (!origin) return callback(null, true);
-        const allowed = getAllowedOrigins();
-        const normalized = origin.replace(/\/+$/, '');
-        if (allowed.includes(normalized)) return callback(null, true);
-        return callback(new Error(`Socket origin ${origin} not allowed.`));
-      },
+      origin: createCorsOriginValidator(
+        (origin) => `Socket origin ${origin} not allowed.`
+      ),
       credentials: true,
       methods: ['GET', 'POST'],
     },
