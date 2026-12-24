@@ -57,11 +57,11 @@
 
 /* Compact Left Showcase Card */
 .auth-showcase {
-  padding: 34px 32px;
+  padding: 30px 32px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 22px;
+  gap: 18px;
   background: linear-gradient(155deg, #f3f7ff 0%, #e9f1ff 58%, #eef2ff 100%);
   border-right: 1px solid var(--border-color);
 }
@@ -343,10 +343,10 @@
 /* Right Form Panel */
 .auth-card {
   width: 100%;
-  padding: 34px 36px;
+  padding: 30px 32px;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   background: linear-gradient(165deg, #ffffff 0%, #f8fbff 100%);
 }
 
@@ -379,7 +379,7 @@
   border-radius: 10px;
   background: var(--bg-subtle);
   border: 1px solid var(--border-color);
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 
 .auth-mode-tab {
@@ -423,28 +423,29 @@
 }
 
 .auth-header {
-  margin-bottom: 18px;
+  margin-bottom: 14px;
 }
 
 .auth-title {
-  margin: 0 0 6px;
-  font-size: 1.48rem;
+  margin: 0 0 5px;
+  font-size: 1.44rem;
   font-weight: 700;
   letter-spacing: -0.02em;
+  line-height: 1.28;
   color: var(--text-primary);
 }
 
 .auth-subtitle {
   margin: 0;
   color: var(--text-secondary);
-  font-size: 0.88rem;
+  font-size: 0.89rem;
   line-height: 1.55;
 }
 
 .auth-form {
   display: flex;
   flex-direction: column;
-  gap: 15px;
+  gap: 12px;
 }
 
 .auth-form-row {
@@ -461,7 +462,7 @@
 }
 
 .form-label {
-  font-size: 0.82rem;
+  font-size: 0.84rem;
   font-weight: 600;
   color: var(--text-primary);
 }
@@ -481,9 +482,9 @@
 }
 
 .input-icon-wrap .input-field {
-  min-height: 42px;
+  min-height: 41px;
   padding-left: 38px;
-  font-size: 0.91rem;
+  font-size: 0.89rem;
 }
 
 .password-wrapper {
@@ -580,7 +581,7 @@
 }
 
 .auth-footer {
-  margin-top: 16px;
+  margin-top: 14px;
   text-align: center;
   font-size: 0.85rem;
   color: var(--text-secondary);
