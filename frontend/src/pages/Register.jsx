@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Eye, EyeOff, Loader2, UserPlus } from 'lucide-react';
-import { Logo } from '../components/common/Logo.jsx';
+import { AtSign, Eye, EyeOff, Loader2, Lock, Mail, User, UserPlus } from 'lucide-react';
+import { AuthLayout } from '../components/auth/AuthLayout.jsx';
 import { useAuth } from '../hooks/useAuth.js';
 import { useToast } from '../context/ToastContext.jsx';
 import { extractApiErrorMessage } from '../services/api.js';
@@ -95,61 +95,68 @@ export const Register = () => {
   };
 
   return (
-    <div className="auth-page">
-      <div className="auth-card" style={{ maxWidth: 470 }}>
-        <div className="auth-header">
-          <Logo size={40} />
-          <h1 className="auth-title">Create your account</h1>
-          <p className="auth-subtitle">
-            Join PulseChat to discover people, create rooms, and message in real time.
-          </p>
-        </div>
+    <AuthLayout
+      mode="register"
+      title="Create your account"
+      subtitle="Join PulseChat to discover people, create rooms, and message live."
+      showcaseHeading="Get started in seconds."
+      showcaseSubtext="Create your profile and collaborate across direct chats and group rooms."
+    >
+      <form className="auth-form" onSubmit={handleSubmit} noValidate>
+        {serverError && (
+          <div className="auth-alert" role="alert">
+            {serverError}
+          </div>
+        )}
 
-        <form className="auth-form" onSubmit={handleSubmit} noValidate>
-          {serverError && (
-            <div className="auth-alert" role="alert">
-              {serverError}
-            </div>
-          )}
-
+        <div className="auth-form-row">
           <div className="form-group">
             <label htmlFor="reg-name" className="form-label">
               Full name
             </label>
-            <input
-              id="reg-name"
-              type="text"
-              autoComplete="name"
-              className={`input-field ${fieldErrors.name ? 'input-error' : ''}`}
-              placeholder="Alex Morgan"
-              value={form.name}
-              onChange={(e) => updateField('name', e.target.value)}
-            />
+            <div className="input-icon-wrap">
+              <User size={16} className="input-left-icon" aria-hidden="true" />
+              <input
+                id="reg-name"
+                type="text"
+                autoComplete="name"
+                className={`input-field ${fieldErrors.name ? 'input-error' : ''}`}
+                placeholder="Alex Morgan"
+                value={form.name}
+                onChange={(e) => updateField('name', e.target.value)}
+              />
+            </div>
             {fieldErrors.name && <span className="field-error-text">{fieldErrors.name}</span>}
           </div>
 
           <div className="form-group">
             <label htmlFor="reg-username" className="form-label">
-              Unique username
+              Username
             </label>
-            <input
-              id="reg-username"
-              type="text"
-              autoComplete="username"
-              className={`input-field ${fieldErrors.username ? 'input-error' : ''}`}
-              placeholder="alex_morgan"
-              value={form.username}
-              onChange={(e) => updateField('username', e.target.value.toLowerCase())}
-            />
+            <div className="input-icon-wrap">
+              <AtSign size={16} className="input-left-icon" aria-hidden="true" />
+              <input
+                id="reg-username"
+                type="text"
+                autoComplete="username"
+                className={`input-field ${fieldErrors.username ? 'input-error' : ''}`}
+                placeholder="alex_morgan"
+                value={form.username}
+                onChange={(e) => updateField('username', e.target.value.toLowerCase())}
+              />
+            </div>
             {fieldErrors.username && (
               <span className="field-error-text">{fieldErrors.username}</span>
             )}
           </div>
+        </div>
 
-          <div className="form-group">
-            <label htmlFor="reg-email" className="form-label">
-              Email address
-            </label>
+        <div className="form-group">
+          <label htmlFor="reg-email" className="form-label">
+            Email address
+          </label>
+          <div className="input-icon-wrap">
+            <Mail size={16} className="input-left-icon" aria-hidden="true" />
             <input
               id="reg-email"
               type="email"
@@ -159,98 +166,100 @@ export const Register = () => {
               value={form.email}
               onChange={(e) => updateField('email', e.target.value)}
             />
-            {fieldErrors.email && <span className="field-error-text">{fieldErrors.email}</span>}
           </div>
-
-          <div className="form-group">
-            <label htmlFor="reg-password" className="form-label">
-              Password
-            </label>
-            <div className="password-wrapper">
-              <input
-                id="reg-password"
-                type={showPassword ? 'text' : 'password'}
-                autoComplete="new-password"
-                className={`input-field ${fieldErrors.password ? 'input-error' : ''}`}
-                placeholder="Minimum 8 characters"
-                value={form.password}
-                onChange={(e) => updateField('password', e.target.value)}
-              />
-              <button
-                type="button"
-                className="password-toggle"
-                onClick={() => setShowPassword((prev) => !prev)}
-                aria-label={showPassword ? 'Hide password' : 'Show password'}
-              >
-                {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
-              </button>
-            </div>
-            {form.password && (
-              <div className="strength-meter">
-                <div className="strength-bars">
-                  {[1, 2, 3, 4].map((step) => (
-                    <div
-                      key={step}
-                      className="strength-bar"
-                      style={{
-                        backgroundColor:
-                          step <= strength.score ? strength.color : 'var(--border-color)',
-                      }}
-                    />
-                  ))}
-                </div>
-                <span style={{ fontSize: '0.76rem', color: strength.color, fontWeight: 600 }}>
-                  Password strength: {strength.label}
-                </span>
-              </div>
-            )}
-            {fieldErrors.password && (
-              <span className="field-error-text">{fieldErrors.password}</span>
-            )}
-          </div>
-
-          <div className="form-group">
-            <label htmlFor="reg-confirm" className="form-label">
-              Confirm password
-            </label>
-            <div className="password-wrapper">
-              <input
-                id="reg-confirm"
-                type={showConfirm ? 'text' : 'password'}
-                autoComplete="new-password"
-                className={`input-field ${fieldErrors.confirmPassword ? 'input-error' : ''}`}
-                placeholder="Re-enter your password"
-                value={form.confirmPassword}
-                onChange={(e) => updateField('confirmPassword', e.target.value)}
-              />
-              <button
-                type="button"
-                className="password-toggle"
-                onClick={() => setShowConfirm((prev) => !prev)}
-                aria-label={showConfirm ? 'Hide confirm password' : 'Show confirm password'}
-              >
-                {showConfirm ? <EyeOff size={17} /> : <Eye size={17} />}
-              </button>
-            </div>
-            {fieldErrors.confirmPassword && (
-              <span className="field-error-text">{fieldErrors.confirmPassword}</span>
-            )}
-          </div>
-
-          <button type="submit" className="btn btn-primary" disabled={isSubmitting} style={{ height: 42 }}>
-            {isSubmitting ? <Loader2 size={18} className="spin" /> : <UserPlus size={18} />}
-            {isSubmitting ? 'Creating account...' : 'Create Account'}
-          </button>
-        </form>
-
-        <div className="auth-footer">
-          Already have an account?{' '}
-          <Link to="/login" className="auth-link">
-            Sign in
-          </Link>
+          {fieldErrors.email && <span className="field-error-text">{fieldErrors.email}</span>}
         </div>
+
+        <div className="form-group">
+          <label htmlFor="reg-password" className="form-label">
+            Password
+          </label>
+          <div className="password-wrapper input-icon-wrap">
+            <Lock size={16} className="input-left-icon" aria-hidden="true" />
+            <input
+              id="reg-password"
+              type={showPassword ? 'text' : 'password'}
+              autoComplete="new-password"
+              className={`input-field ${fieldErrors.password ? 'input-error' : ''}`}
+              placeholder="Minimum 8 characters"
+              value={form.password}
+              onChange={(e) => updateField('password', e.target.value)}
+            />
+            <button
+              type="button"
+              className="password-toggle"
+              onClick={() => setShowPassword((prev) => !prev)}
+              aria-label={showPassword ? 'Hide password' : 'Show password'}
+            >
+              {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
+            </button>
+          </div>
+          {form.password && (
+            <div className="strength-meter">
+              <div className="strength-bars">
+                {[1, 2, 3, 4].map((step) => (
+                  <div
+                    key={step}
+                    className="strength-bar"
+                    style={{
+                      backgroundColor:
+                        step <= strength.score ? strength.color : 'var(--border-color)',
+                    }}
+                  />
+                ))}
+              </div>
+              <span style={{ fontSize: '0.76rem', color: strength.color, fontWeight: 600 }}>
+                Password strength: {strength.label}
+              </span>
+            </div>
+          )}
+          {fieldErrors.password && (
+            <span className="field-error-text">{fieldErrors.password}</span>
+          )}
+        </div>
+
+        <div className="form-group">
+          <label htmlFor="reg-confirm" className="form-label">
+            Confirm password
+          </label>
+          <div className="password-wrapper input-icon-wrap">
+            <Lock size={16} className="input-left-icon" aria-hidden="true" />
+            <input
+              id="reg-confirm"
+              type={showConfirm ? 'text' : 'password'}
+              autoComplete="new-password"
+              className={`input-field ${fieldErrors.confirmPassword ? 'input-error' : ''}`}
+              placeholder="Re-enter your password"
+              value={form.confirmPassword}
+              onChange={(e) => updateField('confirmPassword', e.target.value)}
+            />
+            <button
+              type="button"
+              className="password-toggle"
+              onClick={() => setShowConfirm((prev) => !prev)}
+              aria-label={showConfirm ? 'Hide confirm password' : 'Show confirm password'}
+            >
+              {showConfirm ? <EyeOff size={17} /> : <Eye size={17} />}
+            </button>
+          </div>
+          {fieldErrors.confirmPassword && (
+            <span className="field-error-text">{fieldErrors.confirmPassword}</span>
+          )}
+        </div>
+
+        <button type="submit" className="btn btn-primary auth-submit-btn" disabled={isSubmitting}>
+          {isSubmitting ? <Loader2 size={18} className="spin" /> : <UserPlus size={18} />}
+          {isSubmitting ? 'Creating account...' : 'Create Account'}
+        </button>
+      </form>
+
+      <div className="auth-footer">
+        Already have an account?{' '}
+        <Link to="/login" className="auth-link">
+          Sign in
+        </Link>
       </div>
-    </div>
+    </AuthLayout>
   );
 };
 

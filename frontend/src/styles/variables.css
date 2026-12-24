@@ -51,6 +51,7 @@
 }
 
 [data-theme='dark'] {
+  color-scheme: dark;
   --bg-app: #0b1120;
   --bg-surface: #111827;
   --bg-subtle: #1a2335;
