@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72" width="64" height="64" role="img" aria-label="3D Security Shield Icon">
+  <defs>
+    <linearGradient id="is-tile" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#133d3b"/>
+      <stop offset="100%" stop-color="#091a24"/>
+    </linearGradient>
+    <linearGradient id="is-shield" x1="15%" y1="5%" x2="85%" y2="95%">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="55%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#065f46"/>
+    </linearGradient>
+    <linearGradient id="is-gloss" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="is-drop" x="-25%" y="-25%" width="150%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="3.5" flood-color="#021b18" flood-opacity="0.65"/>
+    </filter>
+  </defs>
+
+  <rect x="4" y="4" width="64" height="64" rx="18" fill="url(#is-tile)" stroke="#34d399" stroke-opacity="0.35" stroke-width="1.2"/>
+  <rect x="6" y="5" width="60" height="22" rx="14" fill="url(#is-gloss)" opacity="0.14"/>
+
+  <g filter="url(#is-drop)">
+    <animateTransform attributeName="transform" type="translate" values="0,0; 0,-2; 0,0" dur="4.1s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1; 0.4 0 0.2 1"/>
+    <path d="M36 15l16 6.2v12.4c0 10.7-6.8 18.8-16 22.4-9.2-3.6-16-11.7-16-22.4V21.2L36 15z" fill="url(#is-shield)"/>
+    <path d="M36 17l13 5v11.5c0 8.5-5.3 15.3-13 18.7V17z" fill="#ffffff" opacity="0.12"/>
+    <!-- Lock glyph -->
+    <path d="M31.5 33.5v-3a4.5 4.5 0 0 1 9 0v3" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+    <rect x="29" y="33.5" width="14" height="10.5" rx="3" fill="#ffffff"/>
+    <circle cx="36" cy="38.5" r="1.7" fill="#059669"/>
+  </g>
+</svg>

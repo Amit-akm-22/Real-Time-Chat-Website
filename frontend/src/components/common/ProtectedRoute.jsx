@@ -2,6 +2,13 @@ import { Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth.js';
 import { Logo } from './Logo.jsx';
 
+export const getPostAuthRedirectPath = (location) => {
+  const rawFrom = location?.state?.from?.pathname;
+  return rawFrom && (rawFrom.startsWith('/chats/') || rawFrom.startsWith('/rooms/'))
+    ? rawFrom
+    : '/chats';
+};
+
 export const ProtectedRoute = ({ children }) => {
   const { isAuthenticated, isInitializing } = useAuth();
   const location = useLocation();
@@ -36,6 +43,7 @@ export const ProtectedRoute = ({ children }) => {
 
 export const PublicRoute = ({ children }) => {
   const { isAuthenticated, isInitializing } = useAuth();
+  const location = useLocation();
 
   if (isInitializing) {
     return (
@@ -54,7 +62,7 @@ export const PublicRoute = ({ children }) => {
   }
 
   if (isAuthenticated) {
-    return <Navigate to="/dashboard" replace />;
+    return <Navigate to={getPostAuthRedirectPath(location)} replace />;
   }
 
   return children;

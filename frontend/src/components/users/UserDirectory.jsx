@@ -123,50 +123,75 @@ export const UserDirectory = ({ compact = false }) => {
           onAction={statusFilter === 'online' ? () => setStatusFilter('all') : undefined}
         />
       ) : (
-        <div className="users-grid">
-          {enrichedUsers.map((person, index) => (
-            <div key={person._id || person.username || index} className="card user-directory-card">
-              <div className="user-directory-main">
-                <Avatar
-                  name={person.name || person.username || 'User'}
-                  src={person.avatar}
-                  size={44}
-                  showStatus
-                  isOnline={person.liveOnline}
-                />
-                <div style={{ minWidth: 0, flex: 1 }}>
-                  <div className="user-directory-name">
-                    {person.name || person.username || 'Unknown User'}
+        <div className="users-list-shell" role="region" aria-label="Registered users directory">
+          <div className="users-list-header" aria-hidden="true">
+            <span>User</span>
+            <span>Role / Bio</span>
+            <span>Status</span>
+            <span style={{ textAlign: 'right' }}>Action</span>
+          </div>
+
+          <div className="users-list">
+            {enrichedUsers.map((person, index) => {
+              const displayName = person.name || person.username || 'Unknown User';
+              const handle = `@${person.username || 'user'}`;
+              const statusText = person.liveOnline ? 'Online' : formatLastSeen(person.lastSeen);
+
+              return (
+                <div key={person._id || person.username || index} className="user-directory-row">
+                  <div className="user-row-identity">
+                    <Avatar
+                      name={displayName}
+                      src={person.avatar}
+                      size={36}
+                      showStatus
+                      isOnline={person.liveOnline}
+                    />
+                    <div className="user-row-identity-text">
+                      <span className="user-directory-name" title={displayName}>
+                        {displayName}
+                      </span>
+                      <span className="user-directory-handle" title={handle}>
+                        {handle}
+                      </span>
+                    </div>
                   </div>
-                  <div className="user-directory-handle">@{person.username || 'user'}</div>
-                  <div className="user-directory-status">
-                    {person.liveOnline ? (
-                      <span style={{ color: 'var(--success)', fontWeight: 600 }}>Online now</span>
-                    ) : (
-                      <span>{formatLastSeen(person.lastSeen)}</span>
-                    )}
+
+                  <div
+                    className="user-row-bio"
+                    title={person.bio || 'Hey there! I am using PulseChat.'}
+                  >
+                    {person.bio || 'Hey there! I am using PulseChat.'}
+                  </div>
+
+                  <div className="user-row-status">
+                    <span
+                      className={`user-status-pill ${person.liveOnline ? 'online' : 'offline'}`}
+                    >
+                      <span className="user-status-dot" aria-hidden="true" />
+                      <span>{statusText}</span>
+                    </span>
+                  </div>
+
+                  <div className="user-row-action">
+                    <button
+                      type="button"
+                      className="btn btn-primary btn-sm user-chat-btn"
+                      onClick={() => handleMessageUser(person)}
+                      disabled={startingId === person._id}
+                    >
+                      {startingId === person._id ? (
+                        <Loader2 size={14} className="spin" />
+                      ) : (
+                        <MessageSquarePlus size={14} />
+                      )}
+                      <span>Chat</span>
+                    </button>
                   </div>
                 </div>
-              </div>
-
-              {person.bio && <p className="user-directory-bio">{person.bio}</p>}
-
-              <button
-                type="button"
-                className="btn btn-primary btn-sm"
-                style={{ width: '100%' }}
-                onClick={() => handleMessageUser(person)}
-                disabled={startingId === person._id}
-              >
-                {startingId === person._id ? (
-                  <Loader2 size={15} className="spin" />
-                ) : (
-                  <MessageSquarePlus size={15} />
-                )}
-                Start Direct Chat
-              </button>
-            </div>
-          ))}
+              );
+            })}
+          </div>
         </div>
       )}
     </div>

@@ -78,7 +78,7 @@ export const Register = () => {
         title: 'Account created',
         message: `Welcome to PulseChat, ${created.name}!`,
       });
-      navigate('/dashboard', { replace: true });
+      navigate('/chats', { replace: true });
     } catch (err) {
       const apiErrors = err?.response?.data?.errors;
       if (Array.isArray(apiErrors) && apiErrors.length > 0) {

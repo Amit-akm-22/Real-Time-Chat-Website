@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72" width="64" height="64" role="img" aria-label="3D Real-Time Chat Icon">
+  <defs>
+    <linearGradient id="ic-tile" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e3a6d"/>
+      <stop offset="100%" stop-color="#0b1730"/>
+    </linearGradient>
+    <linearGradient id="ic-bubble" x1="15%" y1="10%" x2="85%" y2="95%">
+      <stop offset="0%" stop-color="#5cc8ff"/>
+      <stop offset="48%" stop-color="#0878f9"/>
+      <stop offset="100%" stop-color="#0542a8"/>
+    </linearGradient>
+    <linearGradient id="ic-gloss" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="ic-drop" x="-25%" y="-25%" width="150%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="3.5" flood-color="#03122d" flood-opacity="0.65"/>
+    </filter>
+  </defs>
+
+  <rect x="4" y="4" width="64" height="64" rx="18" fill="url(#ic-tile)" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="1.2"/>
+  <rect x="6" y="5" width="60" height="22" rx="14" fill="url(#ic-gloss)" opacity="0.16"/>
+
+  <g filter="url(#ic-drop)">
+    <animateTransform attributeName="transform" type="translate" values="0,0; 0,-2; 0,0" dur="3.6s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1; 0.4 0 0.2 1"/>
+    <path d="M18 33c0-8.8 8-16 18-16s18 7.2 18 16-8 16-18 16c-2.6 0-5.1-.5-7.4-1.4L20 52l2.1-6.9C19.5 41.9 18 37.6 18 33z" fill="url(#ic-bubble)"/>
+    <ellipse cx="32" cy="24" rx="10" ry="4.5" fill="url(#ic-gloss)" opacity="0.65"/>
+    <circle cx="28" cy="33" r="2.7" fill="#ffffff">
+      <animate attributeName="cy" values="33;31;33" dur="1.6s" begin="0s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="36" cy="33" r="2.7" fill="#ffffff">
+      <animate attributeName="cy" values="33;31;33" dur="1.6s" begin="0.2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="44" cy="33" r="2.7" fill="#ffffff">
+      <animate attributeName="cy" values="33;31;33" dur="1.6s" begin="0.4s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+</svg>

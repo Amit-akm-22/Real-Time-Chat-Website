@@ -343,55 +343,179 @@
   color: var(--accent);
 }
 
-/* User Directory Grid */
-.users-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  gap: 14px;
+/* User Directory Single-Row List */
+.users-list-shell {
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  overflow: hidden;
 }
 
-.user-directory-card {
-  padding: 16px;
+.users-list-header {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.25fr) minmax(200px, 1.6fr) 155px 104px;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 16px;
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border-color);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.users-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
 }
 
-.user-directory-main {
+.user-directory-row {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.25fr) minmax(200px, 1.6fr) 155px 104px;
+  align-items: center;
+  gap: 16px;
+  padding: 11px 16px;
+  border-bottom: 1px solid var(--border-color);
+  transition: background-color var(--transition-fast);
+}
+
+.user-directory-row:last-child {
+  border-bottom: none;
+}
+
+.user-directory-row:hover {
+  background: var(--bg-subtle);
+}
+
+.user-row-identity {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 11px;
+  min-width: 0;
+}
+
+.user-row-identity-text {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
 }
 
 .user-directory-name {
   font-weight: 700;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  white-space: nowrap;
+  flex-shrink: 0;
+  max-width: 62%;
 }
 
 .user-directory-handle {
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   color: var(--text-muted);
-}
-
-.user-directory-status {
-  font-size: 0.76rem;
-  color: var(--text-muted);
-  margin-top: 2px;
-}
-
-.user-directory-bio {
-  margin: 0;
-  font-size: 0.83rem;
-  color: var(--text-secondary);
-  line-height: 1.45;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
+  white-space: nowrap;
   overflow: hidden;
-  flex: 1;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.user-row-bio {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.user-row-status {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.user-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.user-status-pill.online {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.user-status-pill.offline {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  color: var(--text-muted);
+}
+
+.user-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  flex-shrink: 0;
+}
+
+.user-status-pill.online .user-status-dot {
+  background: var(--success);
+}
+
+.user-status-pill.offline .user-status-dot {
+  background: #94a3b8;
+}
+
+.user-row-action {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.user-chat-btn {
+  padding: 0.38rem 0.78rem;
+  font-size: 0.8rem;
+  border-radius: 8px;
+}
+
+@media (max-width: 960px) {
+  .users-list-header,
+  .user-directory-row {
+    grid-template-columns: minmax(180px, 1fr) 145px 96px;
+  }
+
+  .users-list-header span:nth-child(2),
+  .user-row-bio {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .users-list-header {
+    display: none;
+  }
+
+  .user-directory-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px;
+    padding: 10px 12px;
+  }
+
+  .user-row-status {
+    display: none;
+  }
 }
 
 /* Rooms Grid & Modal */

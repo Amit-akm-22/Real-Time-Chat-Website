@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72" width="64" height="64" role="img" aria-label="3D Media Attachments Icon">
+  <defs>
+    <linearGradient id="im-tile" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2c2966"/>
+      <stop offset="100%" stop-color="#111330"/>
+    </linearGradient>
+    <linearGradient id="im-back" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#a5b4fc"/>
+      <stop offset="100%" stop-color="#4f46e5"/>
+    </linearGradient>
+    <linearGradient id="im-front" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7dd3fc"/>
+      <stop offset="55%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#4338ca"/>
+    </linearGradient>
+    <linearGradient id="im-gloss" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="im-drop" x="-25%" y="-25%" width="150%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="3.5" flood-color="#0d0b29" flood-opacity="0.65"/>
+    </filter>
+  </defs>
+
+  <rect x="4" y="4" width="64" height="64" rx="18" fill="url(#im-tile)" stroke="#818cf8" stroke-opacity="0.38" stroke-width="1.2"/>
+  <rect x="6" y="5" width="60" height="22" rx="14" fill="url(#im-gloss)" opacity="0.15"/>
+
+  <g filter="url(#im-drop)">
+    <animateTransform attributeName="transform" type="translate" values="0,0; 0,-2; 0,0" dur="3.9s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1; 0.4 0 0.2 1"/>
+    <rect x="22" y="17" width="30" height="28" rx="7" transform="rotate(8 37 31)" fill="url(#im-back)" opacity="0.82"/>
+    <rect x="17" y="21" width="34" height="30" rx="8" fill="url(#im-front)" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1"/>
+    <rect x="19" y="22.5" width="30" height="9" rx="5" fill="url(#im-gloss)" opacity="0.45"/>
+    <!-- Sun & Mountains -->
+    <circle cx="26.5" cy="30" r="3" fill="#fde68a"/>
+    <path d="M20 46l8.5-9 5.5 5.5 5-6 9 9.5z" fill="#ffffff" opacity="0.92"/>
+  </g>
+</svg>

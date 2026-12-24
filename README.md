@@ -1,133 +1,163 @@
-# PulseChat — Real-Time Messaging Web Application
+<div align="center">
 
-A full-stack, production-ready real-time chat web application built with **React (Vite)**, **Node.js / Express**, **Socket.IO**, and **MongoDB (Mongoose)**. Designed for responsive desktop, tablet, and mobile browsers with secure JWT access + rotating HttpOnly refresh token authentication, private one-to-one messaging, public/private group chat rooms, live online presence, typing indicators, and cursor-paginated chat history.
+<img src="./frontend/src/assets/logo.png" alt="PulseChat 3D Logo" width="84" />
 
----
+# PulseChat
 
-## 1. Project Overview
+**Real-Time Messaging & Community Chat Platform**
 
-PulseChat provides a clean, modern messaging dashboard where users can register securely, discover other registered members, start private 1-to-1 conversations, create or join group chat rooms (with invite codes for private rooms), and exchange messages instantaneously via WebSockets while persisting every message reliably in MongoDB.
+[![Live App](https://img.shields.io/badge/Live_App-Vercel-0878f9?style=for-the-badge&logo=vercel&logoColor=white)](https://real-time-chat-website-three.vercel.app)
+[![API Health](https://img.shields.io/badge/Backend_API-Render-10b981?style=for-the-badge&logo=render&logoColor=white)](https://pulsechat-backend-ympl.onrender.com/api/health)
+[![React](https://img.shields.io/badge/React_18-Vite_6-38bdf8?style=for-the-badge&logo=react&logoColor=white)](#tech-stack)
+[![Socket.IO](https://img.shields.io/badge/Socket.IO-MongoDB-6366f1?style=for-the-badge&logo=socketdotio&logoColor=white)](#architecture)
 
----
+<br />
 
-## 2. Features
+<img src="./docs/hero-banner.svg" alt="PulseChat Animated Real-Time Preview" width="100%" />
 
-- **Secure Authentication & Session Management**
-  - Registration & login with email or username, bcryptjs password hashing (12 rounds), and Zod schema validation.
-  - Short-lived JWT access tokens stored **only in React application memory** (never `localStorage`).
-  - Long-lived JWT refresh tokens stored in **HttpOnly cookies** with MongoDB `RefreshSession` tracking, **token rotation**, **reuse/replay detection** (automatic family revocation), and single-device or all-device logout.
-  - Single-flight Axios response interceptor that queues concurrent `401` responses behind one refresh call and retries automatically.
-- **Community Discovery & Live Statistics**
-  - Debounced real-time backend user search (`GET /api/users/search?q=`).
-  - Real backend statistics: Total Registered Users, Users Online, Conversations, and Unread Messages.
-  - Quick-action cards (`Unread Messages`, `Your Chats`, `Available Users`, `Create / Join Room`).
-- **One-to-One Conversations & Filtering**
-  - Deterministic `participantPairKey` index prevents duplicate direct threads between the same two users.
-  - Working filters (`All`, `Accepted`, `Unread`, `Favourites`), search, and sorting (`Newest`, `Oldest`, `Unread First`, `Name A–Z`).
-  - Unread badges, favourite toggling, accept controls, and read/delivery status checkmarks.
-- **Public & Private Group Rooms**
-  - Create public or private rooms with auto-generated `RM-XXXXXX` invite codes.
-  - Join public rooms directly or private rooms via invite code (`POST /api/rooms/join-by-code`).
-  - Live online room member count and expandable members drawer.
-- **Real-Time Socket.IO Messaging**
-  - Authenticated Socket.IO handshake (`socketAuthMiddleware`), room/conversation membership verification before joining or sending, and `clientMessageId` idempotency to prevent duplicates on reconnect.
-  - Messages are persisted in MongoDB **before** broadcasting (`receiveMessage`).
-  - Multi-tab/multi-device presence tracking (a user stays online until their final socket disconnects).
-  - Throttled/debounced `typing` and `stopTyping` indicators.
-  - Automatic reconnection banner and channel rejoin.
-- **Cursor-Based Chat History & Responsive UI**
-  - Chronological message history with cursor-based upward infinite scroll (`_id < cursor`).
-  - Light & dark themes, loading skeletons, toast notifications, confirmation dialogs, empty/error states, emoji picker, and mobile fixed bottom navigation (`Home`, `Users`, `Rooms`, `Notifications`, `Chats`).
+</div>
 
----
+<p align="center">
+  <img src="./docs/wave-divider.svg" alt="" width="100%" />
+</p>
 
-## 3. Tech Stack
+## Highlights
 
-- **Frontend:** React 18, Vite, JavaScript (ES6+), React Router DOM, Axios, Socket.IO Client, Lucide React, React Context API, Plain CSS (`variables.css`, `global.css`, `responsive.css`).
-- **Backend:** Node.js, Express.js, Socket.IO, MongoDB, Mongoose, `jsonwebtoken`, `bcryptjs`, `cookie-parser`, `helmet`, `express-rate-limit`, `cors`, `zod`.
-- **Database:** MongoDB (local for development, MongoDB Atlas for production).
-- **Deployment Targets:** Vercel (Frontend), Render (Backend), MongoDB Atlas (Database), GitHub (Source).
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <table>
+        <tr>
+          <td width="72" align="center" valign="middle">
+            <img src="./docs/icon-chat.svg" alt="3D Chat Icon" width="58" />
+          </td>
+          <td>
+            <strong>1-to-1 &amp; Group Rooms</strong><br />
+            <sub>Deterministic direct threads, public/private rooms with <code>RM-XXXXXX</code> invite codes, search, and filters.</sub>
+          </td>
+        </tr>
+      </table>
+    </td>
+    <td width="50%" valign="top">
+      <table>
+        <tr>
+          <td width="72" align="center" valign="middle">
+            <img src="./docs/icon-security.svg" alt="3D Security Icon" width="58" />
+          </td>
+          <td>
+            <strong>Hardened JWT Auth</strong><br />
+            <sub>In-memory access tokens, rotating <code>HttpOnly</code> refresh cookies, reuse detection, and single-flight Axios retry.</sub>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <table>
+        <tr>
+          <td width="72" align="center" valign="middle">
+            <img src="./docs/icon-media.svg" alt="3D Media Icon" width="58" />
+          </td>
+          <td>
+            <strong>Media &amp; File Sharing</strong><br />
+            <sub>Upload up to 4 images or files (5 MB each) persisted in MongoDB with membership-gated streaming.</sub>
+          </td>
+        </tr>
+      </table>
+    </td>
+    <td width="50%" valign="top">
+      <table>
+        <tr>
+          <td width="72" align="center" valign="middle">
+            <img src="./docs/icon-presence.svg" alt="3D Presence Icon" width="58" />
+          </td>
+          <td>
+            <strong>Live Presence &amp; Receipts</strong><br />
+            <sub>Multi-tab WebSocket presence, typing indicators, unread counters, and cursor-paginated history.</sub>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
 
----
+<p align="center">
+  <img src="./docs/wave-divider.svg" alt="" width="100%" />
+</p>
 
-## 4. Folder Structure
+## Architecture
+
+<div align="center">
+  <img src="./docs/realtime-flow.svg" alt="PulseChat Real-Time Data Flow" width="100%" />
+</div>
+
+### Tech Stack
+
+<div align="center">
+  <img src="./docs/tech-stack.svg" alt="React 18, Vite 6, Node.js, Express, Socket.IO, MongoDB, JWT + Zod, Multer" width="100%" />
+</div>
+
+<p align="center">
+  <img src="./docs/wave-divider.svg" alt="" width="100%" />
+</p>
+
+## Quick Start
+
+```bash
+git clone https://github.com/Amit-akm-22/Real-Time-Chat-Website.git
+cd "Real-Time Chat Website"
+
+# 1. Install dependencies
+npm --prefix backend install && npm --prefix frontend install
+
+# 2. Create env files (then set MONGODB_URI & secrets in backend/.env)
+cp backend/.env.example backend/.env
+cp frontend/.env.example frontend/.env
+
+# 3. Optional: seed 10 demo users & 4 public rooms
+npm --prefix backend run seed
+
+# 4. Start backend (:5000) & frontend (:5173)
+npm --prefix backend run dev
+npm --prefix frontend run dev
+```
+
+<details>
+<summary><b>Project Structure</b></summary>
 
 ```text
 Real-Time Chat Website/
 ├── backend/
 │   ├── src/
 │   │   ├── config/          # db.js, cors.js
-│   │   ├── controllers/     # auth, user, conversation, room, message controllers
-│   │   ├── middleware/      # auth, error, rateLimit, validate + sanitize
-│   │   ├── models/          # User, Room, Conversation, Message, RefreshSession
-│   │   ├── routes/          # Express route definitions with Zod validation
-│   │   ├── seed/            # Optional development demo seed script
+│   │   ├── controllers/     # auth, user, conversation, room, message, file
+│   │   ├── middleware/      # auth, error, rateLimit, upload (multer), validate
+│   │   ├── models/          # User, Room, Conversation, Message, Attachment, RefreshSession
+│   │   ├── routes/          # Express route definitions + Zod schemas
+│   │   ├── seed/            # Development demo users & rooms seeder
 │   │   ├── services/        # auth, message, room business logic
 │   │   ├── sockets/         # socket.js, socketAuth.js, socketHandlers.js
-│   │   ├── utils/           # ApiError.js, asyncHandler.js, generateTokens.js
-│   │   ├── app.js           # Express app setup & security middlewares
-│   │   └── server.js        # HTTP server, Socket.IO init, graceful shutdown
-│   ├── tests/               # Integration & Socket.IO automated test suite
-│   ├── .env.example
-│   ├── package.json
-│   └── README.md
+│   │   └── server.js        # HTTP server + Socket.IO + graceful shutdown
+│   └── tests/               # API, Socket.IO & CORS integration suites
 ├── frontend/
 │   ├── src/
-│   │   ├── components/      # common/, layout/, chat/, users/, rooms/
+│   │   ├── components/      # chat/, common/, layout/, rooms/, users/
 │   │   ├── context/         # AuthContext, SocketContext, ThemeContext, ToastContext
 │   │   ├── hooks/           # useAuth, useSocket, useChat
-│   │   ├── pages/           # Login, Register, Dashboard, Chats, ChatRoom, Users, Rooms, Notifications, Profile, NotFound
-│   │   ├── services/        # api.js (Axios + refresh queue), auth, chat, user, room services
-│   │   ├── styles/          # variables.css, global.css, responsive.css
-│   │   ├── utils/           # formatDate.js, validators.js
-│   │   ├── App.jsx
-│   │   └── main.jsx
-│   ├── .env.example
-│   ├── index.html
-│   ├── package.json
-│   ├── vercel.json          # SPA rewrite fallback for React Router
-│   ├── vite.config.js
-│   └── README.md
-├── render.yaml
-├── .gitignore
-└── README.md
+│   │   ├── pages/           # Login, Register, Dashboard, Chats, ChatRoom, Users, Rooms, Notifications, Profile
+│   │   └── services/        # api.js (refresh queue), auth, chat, user, room
+│   └── vercel.json          # SPA rewrite fallback
+├── docs/                    # Animated SVG banner, architecture diagram & 3D icons
+└── render.yaml              # Render deployment blueprint
 ```
 
----
+</details>
 
-## 5. Prerequisites
+<details>
+<summary><b>Environment Variables &amp; Demo Accounts</b></summary>
 
-- **Node.js** `>= 18.0.0` (tested on Node v24.x)
-- **npm** `>= 9.0.0`
-- **MongoDB** running locally (`mongodb://127.0.0.1:27017`) or a **MongoDB Atlas** cluster URI
-
----
-
-## 6. Local Installation
-
-Clone the repository and install dependencies in both `backend` and `frontend`:
-
-```bash
-git clone <your-github-repo-url>
-cd "Real-Time Chat Website"
-
-# Install backend dependencies
-cd backend
-npm install
-
-# Install frontend dependencies
-cd ../frontend
-npm install
-```
-
----
-
-## 7. Environment Variable Configuration
-
-Create `.env` files from the provided `.env.example` templates (never commit real `.env` files).
-
-### Backend (`backend/.env`)
-
+**`backend/.env`**
 ```env
 PORT=5000
 NODE_ENV=development
@@ -139,182 +169,47 @@ REFRESH_TOKEN_EXPIRES_IN=7d
 CLIENT_URL=http://localhost:5173
 ```
 
-### Frontend (`frontend/.env`)
-
+**`frontend/.env`**
 ```env
 VITE_API_URL=http://localhost:5000/api
 ```
 
-> **Important:** The frontend derives the Socket.IO connection origin (`new URL(VITE_API_URL).origin`) automatically so WebSockets connect to `https://your-backend.onrender.com` instead of `/api`.
+**Seeded Demo Users** *(created via `npm --prefix backend run seed`, password: `DemoUser@123`)*:
+`alex.demo@pulsechat.dev`, `maya.demo@pulsechat.dev`, `daniel.demo@pulsechat.dev`, `sofia.demo@pulsechat.dev`, and 6 additional community accounts.
 
----
+</details>
 
-## 8. MongoDB Atlas Setup
+<details>
+<summary><b>REST API &amp; Socket.IO Events</b></summary>
 
-1. Sign in to [MongoDB Atlas](https://www.mongodb.com/atlas) and create a free M0 cluster.
-2. Create a database user under **Database Access** with read/write permissions.
-3. Under **Network Access**, allow your Render outbound IPs (or `0.0.0.0/0` if dynamic Render IPs are used, paired with strong database credentials and TLS).
-4. Copy the SRV connection string (`mongodb+srv://<user>:<password>@cluster0.xxxxx.mongodb.net/pulsechat?retryWrites=true&w=majority`) and set it as `MONGODB_URI` in Render.
+| Area | Endpoints |
+| :--- | :--- |
+| **Health** | `GET /api/health` |
+| **Auth** | `POST /api/auth/register`, `login`, `refresh`, `logout`, `logout-all`, `GET/PATCH /api/auth/me` |
+| **Users** | `GET /api/users`, `/search`, `/online`, `/stats`, `/:id` |
+| **Chats** | `GET /api/conversations`, `POST /direct`, `GET /:id/messages`, `PATCH /:id/favourite`, `/accept`, `/read` |
+| **Rooms** | `GET/POST /api/rooms`, `POST /join-by-code`, `POST /:id/join`, `/leave`, `GET /:id/members`, `/messages`, `PATCH /:id/read` |
+| **Messages &amp; Files** | `GET /api/messages/:conversationId`, `POST /api/messages`, `POST /api/files/upload`, `GET /api/files/:id` |
 
----
+**Socket.IO Events:**
+- **Client → Server:** `joinRoom`, `leaveRoom`, `joinConversation`, `leaveConversation`, `chatMessage`, `typing`, `stopTyping`
+- **Server → Client:** `receiveMessage`, `onlineUsers`, `userOnline`, `userOffline`, `typing`, `stopTyping`, `roomUsers`, `messageError`, `messageStatus`
 
-## 9. Backend Startup
+</details>
 
-```bash
-cd backend
+<details>
+<summary><b>Deployment (Vercel + Render + Atlas) &amp; Testing</b></summary>
 
-# Optional: populate development demo accounts & sample rooms
-npm run seed
+- **Render (Backend):** Root directory `backend`, build `npm install`, start `npm start`, health check `/api/health`. Set `NODE_ENV=production`, `MONGODB_URI`, JWT secrets, and `CLIENT_URL=https://real-time-chat-website-three.vercel.app`.
+- **Vercel (Frontend):** Root directory `frontend`, framework `Vite`, output `dist`, set `VITE_API_URL=https://pulsechat-backend-ympl.onrender.com/api` and redeploy.
+- **Tests &amp; Build:**
+  ```bash
+  npm --prefix backend test       # Requires local MongoDB on 127.0.0.1:27017
+  npm --prefix frontend run build # Production Vite bundle check
+  ```
 
-# Start development server with nodemon
-npm run dev
+</details>
 
-# Or run in production mode
-npm start
-```
-
-Verify health endpoint: `GET http://localhost:5000/api/health` -> `{"success":true,"message":"Server is running",...}`.
-
----
-
-## 10. Frontend Startup
-
-```bash
-cd frontend
-npm run dev
-```
-
-Open `http://localhost:5173` in your browser.
-
----
-
-## 11. Socket.IO Architecture
-
-- **Authentication:** `socketAuthMiddleware` validates the JWT access token from `socket.handshake.auth.token` before accepting any socket connection.
-- **Presence Tracking:** `backend/src/sockets/socket.js` maintains a `userId -> Set<socketId>` registry so users with multiple open tabs remain online until their last socket disconnects. *(Note: In-memory presence is single-instance; for horizontally scaled multi-instance deployments, back Socket.IO with `@socket.io/redis-adapter` and Redis presence storage.)*
-- **Client → Server Events:** `joinRoom`, `leaveRoom`, `joinConversation`, `leaveConversation`, `chatMessage`, `typing`, `stopTyping`.
-- **Server → Client Events:** `receiveMessage`, `onlineUsers`, `userOnline`, `userOffline`, `typing`, `stopTyping`, `roomUsers`, `messageError`, `messageStatus`.
-- **Idempotency & Ordering:** Every client message sends a UUID `clientMessageId`. MongoDB enforces uniqueness on `(sender, clientMessageId)`, and messages are persisted before broadcasting.
-
----
-
-## 12. Authentication Flow
-
-1. **Login / Register:** Server validates input, verifies/hashes password with bcryptjs, issues a short-lived JWT access token (`15m`) in JSON response and a long-lived refresh token (`7d`) in an `HttpOnly` cookie (`pulsechat_refresh_token`, scoped to `/api/auth`), and saves a SHA-256 hash in `RefreshSession` with a `tokenFamily` ID and MongoDB TTL expiry.
-2. **In-Memory Access Token:** Frontend stores the access token strictly in JS memory (`services/api.js` + `AuthContext`). On page reload, `AuthContext` silently calls `POST /api/auth/refresh` using the HttpOnly cookie to restore the session.
-3. **Single-Flight Refresh Queue:** On `401`, Axios queues concurrent failing requests behind a single shared `refreshAccessToken()` promise and retries them once with the rotated token.
-4. **Refresh Rotation & Reuse Detection:** Every `/api/auth/refresh` call revokes the old session record and creates a new rotated token in the same `tokenFamily`. If a previously revoked token is presented again, all sessions in that `tokenFamily` are immediately revoked.
-5. **Cross-Domain Cookie Guidance (Vercel + Render):** When frontend (`*.vercel.app`) and backend (`*.onrender.com`) run on different domains, production cookies use `Secure=true` and `SameSite=None` over HTTPS (`trust proxy` enabled in Express). Some privacy-focused browsers (e.g., Safari ITP / strict third-party cookie blocking) restrict cross-site cookies; for maximum reliability in production, map both frontend and backend under custom subdomains of the same parent domain (e.g., `app.yourdomain.com` and `api.yourdomain.com`).
-
----
-
-## 13. API Documentation
-
-Base URL: `/api` (all protected routes require `Authorization: Bearer <accessToken>`).
-
-### Health
-- `GET /api/health` — Public server health check.
-
-### Authentication (`/api/auth`)
-- `POST /api/auth/register` — Register account (`name`, `username`, `email`, `password`, `confirmPassword`).
-- `POST /api/auth/login` — Login (`identifier` or `email`/`username`, `password`, `rememberMe`).
-- `POST /api/auth/refresh` — Rotate refresh token cookie and issue new access token.
-- `POST /api/auth/logout` — Revoke current refresh token family and clear cookie.
-- `POST /api/auth/logout-all` *(Protected)* — Revoke all active sessions for current user.
-- `GET /api/auth/me` *(Protected)* — Get authenticated user profile.
-- `PATCH /api/auth/me` *(Protected)* — Update `name`, `bio`, `avatar`.
-
-### Users (`/api/users`, Protected)
-- `GET /api/users` — Paginated user directory (`?q=&page=&limit=`).
-- `GET /api/users/search?q=` — Debounced user search.
-- `GET /api/users/online` — List currently online users.
-- `GET /api/users/stats` — Real backend statistics (`totalUsers`, `onlineUsers`, `conversationsCount`, `unreadMessages`).
-- `GET /api/users/:id` — Public user profile.
-
-### Conversations (`/api/conversations`, Protected)
-- `GET /api/conversations` — List direct conversations (`?filter=all|accepted|unread|favourites&q=&sort=newest|oldest|unread|name`).
-- `POST /api/conversations/direct` — Create or retrieve existing 1-to-1 conversation (`{ recipientId }`).
-- `GET /api/conversations/:id` — Get single conversation (participants only).
-- `GET /api/conversations/:id/messages` — Cursor-paginated message history (`?cursor=&limit=30`).
-- `PATCH /api/conversations/:id/favourite` — Toggle favourite status.
-- `PATCH /api/conversations/:id/accept` — Mark incoming conversation as accepted.
-- `PATCH /api/conversations/:id/read` — Mark conversation messages as read and emit `messageStatus`.
-
-### Rooms (`/api/rooms`, Protected)
-- `POST /api/rooms` — Create room (`name`, `description`, `isPrivate`).
-- `GET /api/rooms` — List public rooms & joined private rooms (`?q=&filter=all|joined|public`).
-- `POST /api/rooms/join-by-code` — Join a room using `{ roomCode }`.
-- `GET /api/rooms/:id` — Get room details (requires membership if private).
-- `POST /api/rooms/:id/join` — Join room (requires `roomCode` if private).
-- `POST /api/rooms/:id/leave` — Leave room.
-- `GET /api/rooms/:id/members` — Get room members with online status.
-- `GET /api/rooms/:id/messages` — Cursor-paginated room history (`?cursor=&limit=30`).
-- `PATCH /api/rooms/:id/read` — Mark room messages read.
-
-### Messages (`/api/messages`, Protected)
-- `GET /api/messages/:conversationId` — Cursor-paginated messages (`?type=conversation|room&cursor=&limit=30`).
-- `POST /api/messages` — Persist and broadcast message (`{ conversationId | roomId, content, attachments, clientMessageId }`).
-
-### Files & Image Attachments (`/api/files`, Protected)
-- `POST /api/files/upload` — Upload up to 4 images or files (`multipart/form-data`, max 5 MB each) scoped to an authorized conversation or room.
-- `GET /api/files/:id` — Retrieve or download an image/file attachment after verifying membership in its conversation or room.
-
----
-
-## 14. Deployment on Render (Backend)
-
-1. Push the repository to GitHub.
-2. Create a new **Web Service** on [Render](https://render.com) pointing to your GitHub repo (`Root Directory: backend` — or use the included `render.yaml` Blueprint).
-3. Configure:
-   - **Build Command:** `npm install`
-   - **Start Command:** `npm start`
-   - **Health Check Path:** `/api/health`
-4. Add environment variables in Render Dashboard:
-   - `NODE_ENV=production`
-   - `MONGODB_URI=<your MongoDB Atlas URI>`
-   - `JWT_ACCESS_SECRET=<64-char random secret>`
-   - `JWT_REFRESH_SECRET=<64-char random secret>`
-   - `ACCESS_TOKEN_EXPIRES_IN=15m`
-   - `REFRESH_TOKEN_EXPIRES_IN=7d`
-   - `CLIENT_URL=https://your-app.vercel.app`
-
----
-
-## 15. Deployment on Vercel (Frontend)
-
-1. Import your GitHub repository into [Vercel](https://vercel.com).
-2. Set **Root Directory** to `frontend`.
-3. Configure build settings:
-   - **Framework Preset:** Vite
-   - **Build Command:** `npm run build`
-   - **Output Directory:** `dist`
-4. `frontend/vercel.json` is already configured to rewrite all routes to `/index.html` for React Router SPA refresh support.
-5. Add environment variable in Vercel:
-   - `VITE_API_URL=https://your-backend.onrender.com/api`
-6. After Vercel assigns your public URL, ensure `CLIENT_URL` on Render matches it exactly (no trailing slash).
-
----
-
-## 16. Testing Instructions
-
-### Automated Backend & Socket.IO Test Suite
-
-Requires local MongoDB running on `127.0.0.1:27017` (uses an isolated `pulsechat_test_suite` database and drops it after running):
-
-```bash
-cd backend
-npm test
-```
-
-### Frontend Production Build Verification
-
-```bash
-cd frontend
-npm run build
-```
-
-### Manual Multi-Session Real-Time Verification
-
-1. Start MongoDB, backend (`cd backend && npm run dev`), and frontend (`cd frontend && npm run dev`).
-2. Open two separate browser windows (standard + incognito) at `http://localhost:5173`.
-3. Register two distinct accounts, search for the other user on the Dashboard, open a direct chat, and verify instant message delivery, typing indicators, unread counts, online/offline presence, room creation/joining, and browser refresh persistence.
+<div align="center">
+  <sub>Built with React, Express, Socket.IO &amp; MongoDB</sub>
+</div>

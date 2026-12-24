@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Eye, EyeOff, Loader2, LogIn } from 'lucide-react';
 import { Logo } from '../components/common/Logo.jsx';
+import { getPostAuthRedirectPath } from '../components/common/ProtectedRoute.jsx';
 import { useAuth } from '../hooks/useAuth.js';
 import { useToast } from '../context/ToastContext.jsx';
 import { extractApiErrorMessage } from '../services/api.js';
@@ -21,7 +22,7 @@ export const Login = () => {
   const [serverError, setServerError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const from = location.state?.from?.pathname || '/dashboard';
+  const from = getPostAuthRedirectPath(location);
 
   const handleSubmit = async (e) => {
     e.preventDefault();

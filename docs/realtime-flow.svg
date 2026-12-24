@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 190" width="860" height="190" role="img" aria-label="PulseChat Real-Time Data Flow Architecture">
+  <defs>
+    <linearGradient id="rf-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#081226"/>
+      <stop offset="100%" stop-color="#0e1b35"/>
+    </linearGradient>
+    <linearGradient id="rf-card-blue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#173466"/>
+      <stop offset="100%" stop-color="#0e2042"/>
+    </linearGradient>
+    <linearGradient id="rf-card-indigo" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#272566"/>
+      <stop offset="100%" stop-color="#15173d"/>
+    </linearGradient>
+    <linearGradient id="rf-card-green" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#103d3a"/>
+      <stop offset="100%" stop-color="#092324"/>
+    </linearGradient>
+    <linearGradient id="rf-line-1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#818cf8"/>
+    </linearGradient>
+    <linearGradient id="rf-line-2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+    <filter id="rf-glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <style>
+      .rf-title { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-weight: 700; }
+      .rf-sub { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-weight: 500; }
+    </style>
+  </defs>
+
+  <rect x="2" y="2" width="856" height="186" rx="18" fill="url(#rf-bg)" stroke="#38bdf8" stroke-opacity="0.24" stroke-width="1.2"/>
+
+  <!-- Connectors -->
+  <path id="path-1" d="M242 82 C276 82, 286 82, 320 82" fill="none" stroke="url(#rf-line-1)" stroke-width="2.2" stroke-dasharray="5 5" opacity="0.65"/>
+  <path id="path-1-back" d="M320 106 C286 106, 276 106, 242 106" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="4 5" opacity="0.45"/>
+
+  <path id="path-2" d="M540 82 C574 82, 584 82, 618 82" fill="none" stroke="url(#rf-line-2)" stroke-width="2.2" stroke-dasharray="5 5" opacity="0.65"/>
+  <path id="path-2-back" d="M618 106 C584 106, 574 106, 540 106" fill="none" stroke="#34d399" stroke-width="1.8" stroke-dasharray="4 5" opacity="0.45"/>
+
+  <!-- Animated Data Packets -->
+  <circle r="4.2" fill="#38bdf8" filter="url(#rf-glow)">
+    <animateMotion dur="1.9s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1">
+      <mpath href="#path-1"/>
+    </animateMotion>
+  </circle>
+  <circle r="3.6" fill="#93c5fd" filter="url(#rf-glow)">
+    <animateMotion dur="2.2s" begin="0.9s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1">
+      <mpath href="#path-1-back"/>
+    </animateMotion>
+  </circle>
+  <circle r="4.2" fill="#34d399" filter="url(#rf-glow)">
+    <animateMotion dur="1.9s" begin="0.35s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1">
+      <mpath href="#path-2"/>
+    </animateMotion>
+  </circle>
+  <circle r="3.6" fill="#a7f3d0" filter="url(#rf-glow)">
+    <animateMotion dur="2.2s" begin="1.25s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1">
+      <mpath href="#path-2-back"/>
+    </animateMotion>
+  </circle>
+
+  <!-- Step Labels -->
+  <text x="281" y="70" text-anchor="middle" class="rf-sub" font-size="10" fill="#7dd3fc">JWT + WS</text>
+  <text x="281" y="124" text-anchor="middle" class="rf-sub" font-size="10" fill="#94a3b8">Live Broadcast</text>
+  <text x="579" y="70" text-anchor="middle" class="rf-sub" font-size="10" fill="#a5b4fc">Persist First</text>
+  <text x="579" y="124" text-anchor="middle" class="rf-sub" font-size="10" fill="#94a3b8">BinData / Docs</text>
+
+  <!-- Node 1: Frontend -->
+  <g transform="translate(36, 36)">
+    <rect x="0" y="0" width="206" height="116" rx="14" fill="url(#rf-card-blue)" stroke="#38bdf8" stroke-opacity="0.4"/>
+    <rect x="14" y="14" width="32" height="32" rx="9" fill="#0878f9"/>
+    <text x="30" y="35" text-anchor="middle" class="rf-title" font-size="15" fill="#ffffff">⚛</text>
+    <text x="56" y="29" class="rf-title" font-size="14.5" fill="#ffffff">React 18 + Vite</text>
+    <text x="56" y="45" class="rf-sub" font-size="11" fill="#93c5fd">Vercel Edge SPA</text>
+    <line x1="14" y1="60" x2="192" y2="60" stroke="#38bdf8" stroke-opacity="0.16"/>
+    <text x="14" y="78" class="rf-sub" font-size="11" fill="#cbd5e1">• In-memory access token</text>
+    <text x="14" y="96" class="rf-sub" font-size="11" fill="#cbd5e1">• Auto refresh + Socket sync</text>
+  </g>
+
+  <!-- Node 2: Backend -->
+  <g transform="translate(320, 36)">
+    <rect x="0" y="0" width="220" height="116" rx="14" fill="url(#rf-card-indigo)" stroke="#818cf8" stroke-opacity="0.45"/>
+    <rect x="14" y="14" width="32" height="32" rx="9" fill="#4f46e5"/>
+    <text x="30" y="35" text-anchor="middle" class="rf-title" font-size="14" fill="#ffffff">⚡</text>
+    <text x="56" y="29" class="rf-title" font-size="14.5" fill="#ffffff">Express + Socket.IO</text>
+    <text x="56" y="45" class="rf-sub" font-size="11" fill="#c7d2fe">Render Node.js API</text>
+    <line x1="14" y1="60" x2="206" y2="60" stroke="#818cf8" stroke-opacity="0.18"/>
+    <text x="14" y="78" class="rf-sub" font-size="11" fill="#cbd5e1">• Zod validation + Rate limits</text>
+    <text x="14" y="96" class="rf-sub" font-size="11" fill="#cbd5e1">• Multi-tab presence &amp; rooms</text>
+  </g>
+
+  <!-- Node 3: MongoDB -->
+  <g transform="translate(618, 36)">
+    <rect x="0" y="0" width="206" height="116" rx="14" fill="url(#rf-card-green)" stroke="#34d399" stroke-opacity="0.42"/>
+    <rect x="14" y="14" width="32" height="32" rx="9" fill="#059669"/>
+    <text x="30" y="35" text-anchor="middle" class="rf-title" font-size="14" fill="#ffffff">🍃</text>
+    <text x="56" y="29" class="rf-title" font-size="14.5" fill="#ffffff">MongoDB Atlas</text>
+    <text x="56" y="45" class="rf-sub" font-size="11" fill="#6ee7b7">Mongoose 8 Storage</text>
+    <line x1="14" y1="60" x2="192" y2="60" stroke="#34d399" stroke-opacity="0.18"/>
+    <text x="14" y="78" class="rf-sub" font-size="11" fill="#cbd5e1">• Messages &amp; token families</text>
+    <text x="14" y="96" class="rf-sub" font-size="11" fill="#cbd5e1">• Binary image attachments</text>
+  </g>
+</svg>

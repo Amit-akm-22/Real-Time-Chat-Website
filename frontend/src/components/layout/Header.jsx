@@ -25,7 +25,6 @@ export const Header = ({ unreadMessagesCount = 0 }) => {
   const navigate = useNavigate();
   const { user, logout, logoutAll } = useAuth();
   const {
-    connectionStatus,
     notifications,
     unreadNotificationCount,
     markNotificationRead,
@@ -87,22 +86,6 @@ export const Header = ({ unreadMessagesCount = 0 }) => {
     { to: '/profile', label: 'Profile', icon: UserIcon },
   ];
 
-  const statusColor =
-    connectionStatus === 'connected'
-      ? 'var(--success)'
-      : connectionStatus === 'reconnecting' || connectionStatus === 'connecting'
-      ? 'var(--warning)'
-      : 'var(--danger)';
-
-  const statusLabel =
-    connectionStatus === 'connected'
-      ? 'Connected'
-      : connectionStatus === 'reconnecting'
-      ? 'Reconnecting'
-      : connectionStatus === 'connecting'
-      ? 'Connecting'
-      : 'Offline';
-
   return (
     <header className="app-header">
       <div className="header-left">
@@ -126,11 +109,6 @@ export const Header = ({ unreadMessagesCount = 0 }) => {
             </NavLink>
           ))}
         </nav>
-
-        <div className="header-socket-pill" title={`Real-time socket: ${statusLabel}`}>
-          <span className="socket-dot" style={{ backgroundColor: statusColor }} />
-          <span className="header-socket-label">{statusLabel}</span>
-        </div>
 
         <div className="header-actions">
           <button

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 12" width="860" height="12" role="presentation">
+  <defs>
+    <linearGradient id="wd-line" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0878f9" stop-opacity="0"/>
+      <stop offset="25%" stop-color="#0878f9" stop-opacity="0.5"/>
+      <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.9"/>
+      <stop offset="75%" stop-color="#6366f1" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#6366f1" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="wd-pulse" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#bae6fd" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="wd-clip">
+      <rect x="40" y="5" width="780" height="2" rx="1"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#wd-clip)">
+    <rect x="40" y="5" width="780" height="2" fill="url(#wd-line)"/>
+    <rect x="-120" y="5" width="140" height="2" fill="url(#wd-pulse)">
+      <animate attributeName="x" values="-140;900" dur="3.4s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1"/>
+    </rect>
+  </g>
+</svg>
